@@ -1,0 +1,32 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="mt-4">
+  <h2><i class="bi bi-star-fill"></i> All Reviews</h2>
+  <a href="/admin/dashboard" class="btn btn-secondary btn-sm mb-3">← Dashboard</a>
+  <table class="table table-bordered table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Author</th>
+        <th>Rating</th>
+        <th>Comment</th>
+        <th>Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (let review of reviews) { %>
+      <tr>
+        <td><%= review.author ? review.author.username : "Deleted User" %></td>
+        <td><%= review.rating %> ⭐</td>
+        <td><%= review.comment %></td>
+        <td><%= review.createdAt.toDateString() %></td>
+        <td>
+          <form method="POST" action="/admin/reviews/<%= review._id %>?_method=DELETE" style="display:inline">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this review?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

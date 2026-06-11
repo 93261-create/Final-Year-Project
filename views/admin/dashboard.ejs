@@ -1,0 +1,39 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="row mt-4">
+  <div class="col-12">
+    <h2><i class="bi bi-shield-lock-fill"></i> Admin Dashboard</h2>
+    <hr>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="col-md-4 mb-3">
+    <div class="card text-white bg-primary">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-house-door-fill"></i> Listings</h5>
+        <p class="card-text fs-2 fw-bold"><%= totalListings %></p>
+        <a href="/admin/listings" class="btn btn-light btn-sm">Manage</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card text-white bg-success">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-star-fill"></i> Reviews</h5>
+        <p class="card-text fs-2 fw-bold"><%= totalReviews %></p>
+        <a href="/admin/reviews" class="btn btn-light btn-sm">Manage</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4 mb-3">
+    <div class="card text-white bg-warning">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-people-fill"></i> Users</h5>
+        <p class="card-text fs-2 fw-bold"><%= totalUsers %></p>
+        <a href="/admin/users" class="btn btn-light btn-sm">Manage</a>
+      </div>
+    </div>
+  </div>
+</div>
